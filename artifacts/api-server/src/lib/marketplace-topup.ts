@@ -1,6 +1,7 @@
 import { desc, like, or } from "drizzle-orm";
 import { db, ledgerEntriesTable } from "@workspace/db";
 import { postBalancedJournalEntry, STANDARD_ACCOUNTS } from "./accounting-ledger";
+import { computeWithdrawable, type Withdrawable } from "./admin-payouts";
 import { diagnoseFedapayMarketplace } from "./fedapay-diagnostic";
 import { fetchBalances, isFedapayPayoutConfigured, FedapayPayoutError, type FedapayBalance } from "./fedapay-payouts";
 import { readReserveBalance, reserveAlertThreshold, topUpReserve } from "./game-reserve";
@@ -73,6 +74,8 @@ export type TopupOverview = {
     totalFcfa: number;
   };
   reserve: { balanceFcfa: number; alertThresholdFcfa: number };
+  /** Montant que l'opérateur peut retirer (null si les soldes FedaPay sont illisibles). */
+  withdrawable: Withdrawable | null;
   recent: Array<{ transactionId: string; target: TopupTarget; amountFcfa: number; at: string }>;
 };
 
@@ -95,6 +98,11 @@ export async function getTopupOverview(): Promise<TopupOverview> {
       diagnostic = await diagnoseFedapayMarketplace().catch(() => null);
     }
   }
+
+  const withdrawable = reachable ? await computeWithdrawable(balances).catch((err) => {
+    logger.warn({ err }, "Alimentation : montant retirable impossible à calculer");
+    return null;
+  }) : null;
 
   const rows = await db
     .select({
@@ -127,6 +135,7 @@ export async function getTopupOverview(): Promise<TopupOverview> {
       totalFcfa: balances.reduce((sum, balance) => sum + balance.amount, 0),
     },
     reserve: { balanceFcfa: await readReserveBalance(), alertThresholdFcfa: reserveAlertThreshold() },
+    withdrawable,
     recent,
   };
 }
