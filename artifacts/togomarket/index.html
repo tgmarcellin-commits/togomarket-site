@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr" translate="no">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, interactive-widget=resizes-content" />
+    <title>TogoMarket</title>
+    <meta name="description" content="TogoMarket — La marketplace multi-secteurs du Togo. Achetez et vendez dans l'AgriMarket, l'Immobilier, l'Automobile et bien plus." />
+    <meta name="robots" content="index, follow" />
+    <link id="canonical-link" rel="canonical" href="https://www.togomarket.site/" />
+    <!-- Le site gère lui-même FR/EN (bouton EN) : la traduction automatique du navigateur est désactivée, car elle modifie le DOM
+         et fait planter React (« insertBefore … is not a child of this node »). -->
+    <meta name="google" content="notranslate" />
+    <meta property="og:title" content="TogoMarket" />
+    <meta property="og:description" content="TogoMarket — La marketplace multi-secteurs du Togo. Achetez et vendez dans l'AgriMarket, l'Immobilier, l'Automobile et bien plus." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="TogoMarket" />
+    <meta name="twitter:description" content="TogoMarket — La marketplace multi-secteurs du Togo." />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png" />
+    <link rel="apple-touch-icon" href="/icon-512.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#16a34a" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="TogoMarket" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@700;800&display=swap" rel="stylesheet">
+    <style>
+      /* ── Préloader de page (écran de démarrage) ── */
+      #tm-preloader{position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:#fff;transition:opacity .35s ease,visibility .35s ease}
+      #tm-preloader.tm-preloader-hide{opacity:0;visibility:hidden;pointer-events:none}
+      #tm-preloader .tm-pl-name{font:800 38px/1 Outfit,Inter,system-ui,sans-serif;letter-spacing:-.01em;color:hsl(210 10% 23%)}
+      #tm-preloader .tm-pl-name span{color:hsl(141 63% 49%)}
+      #tm-preloader .tm-pl-ring{width:34px;height:34px;border-radius:50%;border:4px solid hsl(141 63% 49% / .2);border-top-color:hsl(141 63% 49%);animation:tm-spin .9s linear infinite}
+      @keyframes tm-spin{to{transform:rotate(360deg)}}
+      /* ── Préloader d'images (appliqué automatiquement par src/lib/preloader.ts) ── */
+      img[data-tm-img="loading"]{color:transparent;background:linear-gradient(100deg,rgba(148,163,184,.16) 30%,rgba(148,163,184,.34) 50%,rgba(148,163,184,.16) 70%);background-size:200% 100%;animation:tm-shimmer 1.2s linear infinite}
+      img[data-tm-img="loaded"]{animation:tm-img-in .35s ease-out}
+      @keyframes tm-shimmer{from{background-position:200% 0}to{background-position:-200% 0}}
+      @keyframes tm-img-in{from{opacity:0}to{opacity:1}}
+      @media (prefers-reduced-motion:reduce){#tm-preloader .tm-pl-ring,img[data-tm-img]{animation:none}}
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <div id="tm-preloader" role="status" aria-label="Chargement">
+      <div class="tm-pl-name">Togo<span>Market</span></div>
+      <div class="tm-pl-ring"></div>
+    </div>
+    <!-- Sécurité : si l'app ne démarre pas, on ne laisse pas l'écran de chargement bloqué -->
+    <script>setTimeout(function(){var e=document.getElementById("tm-preloader");if(e)e.remove()},15000)</script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
