@@ -73,11 +73,11 @@ function typeConfig(type: string, lang: string) {
     waLabel: lang === "fr" ? "Contacter le restaurant" : "Contact the restaurant",
   };
   if (type === "supermarket") return {
-    label: lang === "fr" ? "Super marché" : "Supermarket",
+    label: lang === "fr" ? "Supermarché" : "Supermarket",
     icon: ShoppingCart,
     bg: "bg-lime-100 text-lime-600",
     badge: "bg-lime-100 text-lime-700",
-    waLabel: lang === "fr" ? "Contacter le super marché" : "Contact the supermarket",
+    waLabel: lang === "fr" ? "Contacter le supermarché" : "Contact the supermarket",
   };
   if (type === "atelier") return {
     label: lang === "fr" ? "Atelier" : "Workshop",
@@ -159,7 +159,7 @@ const SERVICE_CATEGORIES: {
   },
   {
     type: "supermarket",
-    labelFr: "Super marché",
+    labelFr: "Supermarché",
     labelEn: "Supermarket",
     emoji: "🛒",
     descFr: "Super marchés & boutiques",
