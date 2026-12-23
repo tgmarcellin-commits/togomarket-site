@@ -159,7 +159,7 @@ const SERVICE_CATEGORIES: {
   },
   {
     type: "supermarket",
-    labelFr: "Super marché",
+    labelFr: "Supermarché",
     labelEn: "Supermarket",
     emoji: "🛒",
     descFr: "Super marchés & boutiques",
