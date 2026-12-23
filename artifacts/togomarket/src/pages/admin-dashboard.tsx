@@ -3422,7 +3422,7 @@ export default function AdminDashboard() {
                     <option value="atelier">Atelier</option>
                     <option value="hotel">Hôtel</option>
                     <option value="restaurant">Restaurant</option>
-                    <option value="supermarket">Super marché</option>
+                    <option value="supermarket">Supermarché</option>
                   </select>
                   <Input placeholder="Titre *" value={serviceForm.title} onChange={(e) => setServiceForm((f) => ({ ...f, title: e.target.value }))} />
                   <Input placeholder="Contact *" value={serviceForm.contact} onChange={(e) => setServiceForm((f) => ({ ...f, contact: e.target.value }))} />
