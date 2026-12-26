@@ -48,7 +48,7 @@ function WaBtn({
 }
 
 /* ── Type config ──────────────────────────────────────────────────────────── */
-type ServiceType = "offer" | "seeker" | "atelier" | "hotel" | "restaurant" | "supermarket";
+type ServiceType = "offer" | "delivery person" | "atelier" | "hotel" | "restaurant" | "supermarket";
 
 function typeConfig(type: string, lang: string) {
   if (type === "offer") return {
@@ -127,7 +127,7 @@ const SERVICE_CATEGORIES: {
     colorText: "text-purple-700",
   },
   {
-    type: "seeker",
+    type: "delivery person",
     labelFr: "Livreur",
     labelEn: "delivery person",
     emoji: "👤",
