@@ -127,7 +127,7 @@ const SERVICE_CATEGORIES: {
     colorText: "text-purple-700",
   },
   {
-    type: "delivery person",
+    type: "seeker",
     labelFr: "Livreur",
     labelEn: "delivery person",
     emoji: "👤",
