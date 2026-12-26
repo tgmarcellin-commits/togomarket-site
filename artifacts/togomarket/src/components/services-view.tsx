@@ -87,7 +87,7 @@ function typeConfig(type: string, lang: string) {
     waLabel: lang === "fr" ? "Contacter l'atelier" : "Contact the workshop",
   };
   return {
-    label: lang === "fr" ? "Cherche emploi" : "Job seeker",
+    label: lang === "fr" ? "livreur" : "delivery person",
     icon: User,
     bg: "bg-orange-100 text-orange-600",
     badge: "bg-orange-100 text-orange-700",
@@ -127,12 +127,12 @@ const SERVICE_CATEGORIES: {
     colorText: "text-purple-700",
   },
   {
-    type: "seeker",
-    labelFr: "Chercheur",
-    labelEn: "Seeker",
+    type: "delivery person",
+    labelFr: "Livreur",
+    labelEn: "delivery person",
     emoji: "👤",
-    descFr: "Demandeurs d'emploi",
-    descEn: "Job seekers",
+    descFr: "livreur",
+    descEn: "delivery person",
     colorBg: "bg-orange-50 hover:bg-orange-100 border-orange-200 hover:border-orange-400",
     colorText: "text-orange-700",
   },
