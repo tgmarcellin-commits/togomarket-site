@@ -3424,7 +3424,7 @@ export default function AdminDashboard() {
                     onChange={(e) => setServiceForm((f) => ({ ...f, type: e.target.value as "offer" | "seeker" | "atelier" | "hotel" | "restaurant" | "supermarket" }))}
                   >
                     <option value="offer">Offre d'emploi</option>
-                    <option value="seeker">Livreur</option>
+                    <option value="seeker">Demande d'emploi</option>
                     <option value="atelier">Atelier</option>
                     <option value="hotel">Hôtel</option>
                     <option value="restaurant">Restaurant</option>
