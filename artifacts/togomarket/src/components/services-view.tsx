@@ -48,7 +48,7 @@ function WaBtn({
 }
 
 /* ── Type config ──────────────────────────────────────────────────────────── */
-type ServiceType = "offer" | "delivery person" | "atelier" | "hotel" | "restaurant" | "supermarket";
+type ServiceType = "offer" | "seeker" | "atelier" | "hotel" | "restaurant" | "supermarket";
 
 function typeConfig(type: string, lang: string) {
   if (type === "offer") return {
@@ -87,7 +87,7 @@ function typeConfig(type: string, lang: string) {
     waLabel: lang === "fr" ? "Contacter l'atelier" : "Contact the workshop",
   };
   return {
-    label: lang === "fr" ? "livreur" : "delivery person",
+    label: lang === "fr" ? "chercheur" : "seeker",
     icon: User,
     bg: "bg-orange-100 text-orange-600",
     badge: "bg-orange-100 text-orange-700",
@@ -127,12 +127,12 @@ const SERVICE_CATEGORIES: {
     colorText: "text-purple-700",
   },
   {
-    type: "delivery person",
-    labelFr: "Livreur",
-    labelEn: "delivery person",
+    type: "seeker",
+    labelFr: "Chercheur",
+    labelEn: "seeker",
     emoji: "👤",
-    descFr: "livreur",
-    descEn: "delivery person",
+    descFr: "chercheur",
+    descEn: "seeker",
     colorBg: "bg-orange-50 hover:bg-orange-100 border-orange-200 hover:border-orange-400",
     colorText: "text-orange-700",
   },
